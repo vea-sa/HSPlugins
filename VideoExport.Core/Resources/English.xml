@@ -20,7 +20,6 @@
   <string key="DBEveryFrame" value="Every Frame" />
   <string key="EmptyScene" value="Empty Scene Before Encoding" />
   <string key="CloseStudio" value="Close Studio When Done" />
-  <string key="ParallelScreenshotEncoding" value="Parallel Encoding (BETA)" />
   <string key="StartRecordingOnNextClick" value="Start Recording On Next Click" />
   <string key="StartRecording" value="START RECORDING" />
   <string key="StopRecording" value="STOP RECORDING" />
@@ -89,7 +88,6 @@
   <string key="LimitByLoopsToRecordTooltip" value="Reconds a number of loops of timeline / animation." />
   <string key="LimitByLimitCountTooltip" value="Records for a number of selected frames / seconds." />
   <string key="RealignTimelineTooltip" value="Set timeline to 00:00 and wait for physics before recording." />
-  <string key="ParallelEncodingTooltip" value="Performance setting. Disable this if recording fails." />
   <string key="CaptureModeTooltip" value="[Normal] Recommended. Renders the camera to guarantee up-to-date frame. \n[Immediate] Faster, assumes the camera is already rendered." />
   <string key="ImageFormatTooltip" value="[BMP] Lossless, very fast encoding, large space requirement\n[PNG] Lossless, slow encoding, medium space requirement\n[JPG] Lossy, fast encoding, low space requirement\n[EXR] Lossless, very slow encoding, large space requirement, HDR" />
   <string key="ExtensionTooltip" value="[MP4] General purpose widely supported video format\n[WEBM] Video format optimized for web\n[GIF] Old image format for short clips and loops\n[MOV] Video format used in professional editing (high space requirement)\n[WEBP] Image format optimized for web (supports animation)\n[AVIF] Modern image format based on the AV1 codec (supports animation)\n[MKV] (FFV1) A good choice for archiving and preservation." />

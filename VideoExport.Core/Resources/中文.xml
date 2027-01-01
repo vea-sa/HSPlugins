@@ -20,7 +20,6 @@
   <string key="DBEveryFrame" value="每帧" />
   <string key="EmptyScene" value="比如" />
   <string key="CloseStudio" value="完成后退出工作室" />
-  <string key="ParallelScreenshotEncoding" value="并行编码（测试版" />
   <string key="StartRecordingOnNextClick" value="下次点击时录制" />
   <string key="StartRecording" value="开始录制" />
   <string key="StopRecording" value="停止录制" />
@@ -87,7 +86,6 @@
   <string key="LimitByLoopsToRecordTooltip" value="录制时间轴/动画的循环次数。" />
   <string key="LimitByLimitCountTooltip" value="按所选帧数/秒数录制。" />
   <string key="RealignTimelineTooltip" value="将时间轴设为 00:00 并在录制前等待物理对齐。" />
-  <string key="ParallelEncodingTooltip" value="性能设置。如果录制失败，请禁用此选项。" />
   <string key="CaptureModeTooltip" value="[正常] 推荐。渲染相机以保证帧是最新的。\n[即时] 更快，假设相机已被渲染。" />
   <string key="ImageFormatTooltip" value="[BMP] 无损，编码速度快，占用空间大\n[PNG] 无损，编码较慢，占用空间中等\n[JPG] 有损，编码快，占用空间小\n[EXR] 无损，编码非常慢，占用空间大，支持 HDR" />
   <string key="ExtensionTooltip" value="[MP4] 通用且广泛支持的视频格式\n[WEBM] 针对网页优化的视频格式\n[GIF] 旧的短动画图像格式\n[MOV] 专业剪辑使用的视频格式（占用空间较大）\n[WEBP] 针对网页优化的图像格式（支持动画）\n[AVIF] 基于AV1编码的现代图像格式（支持动画）" />

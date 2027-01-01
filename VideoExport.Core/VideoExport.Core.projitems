@@ -27,7 +27,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)VideoExtensions\WEBMExtension.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)VideoExtensions\MKVExtension.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)VideoExtensions\WEBPExtension.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)ParallelScreenshotEncoder.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenshotPlugins\ReshadePlugin.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ScreenshotPlugins\ReshadeAPI.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Styles.cs" />

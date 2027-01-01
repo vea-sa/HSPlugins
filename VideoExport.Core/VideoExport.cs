@@ -139,7 +139,6 @@ namespace VideoExport
         private bool _realignTimeline = true;
         private int _prewarmLoopCount = 3;
         private bool _closeWhenDone;
-        private bool _parallelScreenshotEncoding;
         private ConfigEntry<Language> _language;
 
         private bool _showTooltips = true;
@@ -235,7 +234,6 @@ namespace VideoExport
             _showVideoSection = _configFile.AddBool("showVideoSection", true, true);
             _showOtherSection = _configFile.AddBool("showOtherSection", true, true);
             _showTooltips = _configFile.AddBool("showTooltips", true, true);
-            _parallelScreenshotEncoding = _configFile.AddBool("parallelScreenshotEncoding", false, true);
             _language = Config.Bind(Name, "Language", Language.English, "Interface language");
             _language.SettingChanged += (sender, args) => SetLanguage(_language.Value);
             _includeAudio = _configFile.AddBool("includeAudio", true, true);
@@ -391,7 +389,6 @@ namespace VideoExport
             _configFile.SetBool("showVideoSection", _showVideoSection);
             _configFile.SetBool("showOtherSection", _showOtherSection);
             _configFile.SetBool("showTooltips", _showTooltips);
-            _configFile.SetBool("parallelScreenshotEncoding", _parallelScreenshotEncoding);
             foreach (IScreenshotPlugin plugin in _screenshotPlugins)
                 plugin.SaveParams();
             foreach (IVideoExtension extension in _extensions)
@@ -1160,10 +1157,6 @@ namespace VideoExport
                     yield return new WaitForEndOfFrame();
             }
 
-            ParallelScreenshotEncoder parallelEncoder = null;
-            if (_parallelScreenshotEncoding)
-                parallelEncoder = new ParallelScreenshotEncoder();
-
             int exportInterval = _fps / _exportFps;
             TimeSpan elapsed = TimeSpan.Zero;
             int i = 0;
@@ -1425,27 +1418,19 @@ namespace VideoExport
                         Texture2D texture = screenshotPlugin.CaptureTexture();
                         if (texture)
                         {
-                            if (_parallelScreenshotEncoding)
+                            if (_autoGenerateVideo)
                             {
-                                // WARNING: Textures are scheduled for destruction by the encoder threads.
-                                parallelEncoder.QueueScreenshotDestructive(texture, screenshotPlugin.imageFormat, savePath);
+                                _frameDataBuffer = GetNativeRawData(texture, _frameDataBuffer);
+                                _ffmpegStdin.BaseStream.Write(_frameDataBuffer, 0, _frameBufferSize);
+                                _ffmpegStdin.BaseStream.Flush();
                             }
                             else
                             {
-                                if (_autoGenerateVideo)
-                                {
-                                    _frameDataBuffer = GetNativeRawData(texture, _frameDataBuffer);
-                                    _ffmpegStdin.BaseStream.Write(_frameDataBuffer, 0, _frameBufferSize);
-                                    _ffmpegStdin.BaseStream.Flush();
-                                }
-                                else
-                                {
-                                    TextureEncoder.EncodeAndWriteTexture(texture, screenshotPlugin.imageFormat, screenshotPlugin.transparency, savePath);
-                                }
-
-                                Destroy(texture);
-                                texture = null;
+                                TextureEncoder.EncodeAndWriteTexture(texture, screenshotPlugin.imageFormat, screenshotPlugin.transparency, savePath);
                             }
+
+                            Destroy(texture);
+                            texture = null;
                             generatedFrames++;
                         }
                     }
@@ -1481,13 +1466,6 @@ namespace VideoExport
                 _currentRecordingFrame = i + 1;
                 _currentRecordingTime = (i + 1) / (double)_fps;
                 yield return new WaitForEndOfFrame();
-            }
-
-            if (_parallelScreenshotEncoding)
-            {
-                bool success = parallelEncoder.WaitForAll();
-                if (!success)
-                    Logger.LogWarning("Parallel encoder could not finish in a reasonable time.");
             }
 
             screenshotPlugin.OnEndRecording();
